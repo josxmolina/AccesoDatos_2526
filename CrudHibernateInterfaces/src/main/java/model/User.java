@@ -1,6 +1,7 @@
 package model;
 
 import jakarta.persistence.*;
+
 @Entity
 @Table(name = "user")
 public class User {
@@ -9,6 +10,9 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id", nullable = false, updatable = false)
     private int id;
+
+    @Column(name = "name", length = 200, nullable = false)
+    private String name;
 
     @Column(name = "email", length = 100, nullable = false, unique = true)
     private String email;
@@ -57,12 +61,20 @@ public class User {
         this.id = id;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     @Override
     public String toString() {
         return "User{" +
-                "password='" + password + '\'' +
-                ", email='" + email + '\'' +
-                ", id=" + id +
+                "\nemail='" + email + '\'' +
+                ", id=" + id + '\'' +
+                ", name=" + name + '\'' +
                 '}';
     }
 }

@@ -22,6 +22,8 @@ public class Boss {
         this.user_id = user_id;
     }
 
+    public Boss() {}
+
     public int getUser_id() {
         return user_id;
     }

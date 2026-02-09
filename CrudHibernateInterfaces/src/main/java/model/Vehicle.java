@@ -8,7 +8,6 @@ import java.util.List;
 
 @Entity
 @Table(name = "vehicle")
-
 public class Vehicle {
 
     @Id
@@ -31,7 +30,7 @@ public class Vehicle {
     @Column(name = "estimated_price", nullable = false, precision = 15, scale = 2)
     private double estimated_price;
 
-    @OneToMany(mappedBy = "offer", cascade = CascadeType.ALL , orphanRemoval = true)
+    @OneToMany(mappedBy = "offer", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Offer> offers = new ArrayList<>();
 
     @OneToMany(mappedBy = "repairment", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -43,6 +42,10 @@ public class Vehicle {
         this.type = type;
         this.model = model;
         this.regitration = regitration;
+    }
+
+    public Vehicle() {
+
     }
 
     public int getVehicle_id() {
