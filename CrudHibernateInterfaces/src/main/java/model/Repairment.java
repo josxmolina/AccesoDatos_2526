@@ -1,6 +1,7 @@
 package model;
 
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -25,6 +26,9 @@ public class Repairment {
 
     @Column(name = "end_date")
     private LocalDate endDate;
+
+    @Column(name = "description", length = 100, nullable = false)
+    private String description;
 
     @Column(name = "status", length = 50)
     private String status;
@@ -124,6 +128,14 @@ public class Repairment {
 
     public List<RepairmentRequires> getRepairmentRequires() {
         return repairmentRequires;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public void setRepairmentRequires(List<RepairmentRequires> repairmentRequires) {
